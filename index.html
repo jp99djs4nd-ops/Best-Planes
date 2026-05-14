@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Europe War</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+html,body{height:100%;margin:0;background:#0b0f17;color:#dfe6ef;font-family:Inter,Segoe UI,sans-serif}
+#map{position:absolute;inset:0}
+.panel{position:absolute;z-index:1000;background:#121a26cc;border:1px solid #2f3d54;border-radius:8px;backdrop-filter:blur(3px)}
+#topbar{top:10px;left:10px;padding:10px 12px;display:flex;gap:12px;align-items:center}
+#side{top:70px;left:10px;width:280px;padding:10px;max-height:75vh;overflow:auto}
+#minimapWrap{position:absolute;right:10px;bottom:10px;z-index:1000;width:220px;height:160px;border:1px solid #2f3d54;border-radius:8px;overflow:hidden}
+#minimap{width:100%;height:100%}
+button,select{background:#1a2638;color:#dce7f7;border:1px solid #3f5273;border-radius:6px;padding:6px 8px}
+.country-label{font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+.attack-line{stroke:#ff5252;stroke-width:3;stroke-dasharray:8,8;animation:dash 0.7s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.army{background:#111a29;border:1px solid #6ea4ff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="topbar" class="panel"><b>Europe War</b><span id="turn"></span><button id="endTurn">End Turn</button><span id="victory"></span></div>
+<div id="side" class="panel">
+<div><label>Choose Country:</label><select id="countryPick"></select><button id="startBtn">Start Game</button></div>
+<hr/><div id="stats"></div><hr/><div id="log"></div>
+</div>
+<div id="minimapWrap"><div id="minimap"></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Embedded pseudo-GeoJSON countries (playable fallback when offline data access is unavailable).
+const names=[
+['Iceland',64.9,-19],['Ireland',53.2,-8],['United Kingdom',54.5,-2.5],['Portugal',39.6,-8],['Spain',40.3,-3.5],['France',46.4,2.4],['Belgium',50.8,4.5],['Netherlands',52.2,5.3],['Luxembourg',49.8,6.1],['Germany',51.1,10.2],['Denmark',56.1,9.5],['Norway',61.2,8.4],['Sweden',62.2,15],['Finland',64,26],['Estonia',58.7,25.5],['Latvia',56.9,24.7],['Lithuania',55.2,23.8],['Poland',52,19.1],['Czechia',49.8,15.4],['Slovakia',48.7,19.7],['Austria',47.6,14.2],['Switzerland',46.8,8.2],['Italy',42.9,12.6],['Slovenia',46.2,14.9],['Croatia',45.3,16.2],['Bosnia and Herzegovina',44.2,17.8],['Serbia',44,20.8],['Montenegro',42.7,19.3],['Albania',41.1,20],['North Macedonia',41.6,21.7],['Greece',39,22],['Bulgaria',42.7,25.4],['Romania',45.8,24.9],['Hungary',47.2,19.4],['Moldova',47.2,28.5],['Ukraine',49,31],['Belarus',53.5,27.9],['Russia',57,40],['Turkey',39,35],['Cyprus',35,33],['Malta',35.9,14.4],['Kosovo',42.6,21],['Andorra',42.5,1.5],['Monaco',43.74,7.42],['San Marino',43.94,12.45],['Liechtenstein',47.16,9.55]
+];
+const europeGeoJSON={type:'FeatureCollection',features:names.map(([n,lat,lng])=>({type:'Feature',properties:{name:n},geometry:{type:'Polygon',coordinates:[[[lng-1,lat-0.8],[lng+1,lat-0.8],[lng+1,lat+0.8],[lng-1,lat+0.8],[lng-1,lat-0.8]]]}}))};
+const map=L.map('map',{zoomControl:true}).setView([54,16],4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'©OpenStreetMap ©CARTO'}).addTo(map);
+const minimap=L.map('minimap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,touchZoom:false}).setView([54,16],2);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(minimap);
+const state={turn:1,started:false,player:null,countries:{},layerByName:{},armies:{},alliances:new Set(),war:new Set(),selected:null};
+const palette=['#6ea4ff','#ffa452','#75d67d','#d875d6','#f6d96a','#66d3d2','#f26a6a','#9d8bff'];
+const countryPick=document.getElementById('countryPick');
+const logEl=document.getElementById('log');
+function log(msg){logEl.innerHTML=`<div>Turn ${state.turn}: ${msg}</div>`+logEl.innerHTML;}
+function pair(a,b){return [a,b].sort().join('|');}
+function neighbors(a,b){return map.distance(state.countries[a].center,state.countries[b].center)<400000;}
+function styleFor(name){const c=state.countries[name];return {color:'#dbe7ff',weight:1,fillColor:c.color,fillOpacity:0.6};}
+function updateStats(){if(!state.player)return;const p=state.countries[state.player];document.getElementById('stats').innerHTML=`<b>${state.player}</b><br>Gold: ${p.gold}<br>Economy: ${p.econ}<br>Armies: ${p.army}<br>Territories: ${Object.values(state.countries).filter(c=>c.owner===state.player).length}`;document.getElementById('turn').textContent=`Turn ${state.turn}`;}
+function refreshMap(){Object.keys(state.layerByName).forEach(n=>state.layerByName[n].setStyle(styleFor(n)));updateStats();checkVictory();}
+function checkVictory(){const mine=Object.values(state.countries).every(c=>c.owner===state.player);if(mine)document.getElementById('victory').textContent='🏆 Victory: Control all Europe';}
+const geoLayer=L.geoJSON(europeGeoJSON,{style:f=>({color:'#cde',weight:1,fillColor:'#555',fillOpacity:0.5}),onEachFeature:(f,l)=>{const n=f.properties.name;state.layerByName[n]=l;const center=l.getBounds().getCenter();state.countries[n]={name:n,owner:n,gold:80,econ:10+Math.floor(Math.random()*8),army:20,color:palette[Math.floor(Math.random()*palette.length)],center};state.armies[n]=L.marker(center,{icon:L.divIcon({className:'army',html:'⚔',iconSize:[18,18]})}).addTo(map);countryPick.add(new Option(n,n));l.on('mouseover',()=>l.setStyle({weight:2}));l.on('mouseout',()=>l.setStyle({weight:1}));l.on('click',()=>onCountryClick(n));}}).addTo(map);
+L.geoJSON(europeGeoJSON,{style:{color:'#789',weight:0.5,fillOpacity:0}}).addTo(minimap);
+function ownerColor(owner){return state.countries[owner]?.color||'#777';}
+function onCountryClick(name){if(!state.started)return;state.selected=name;const t=state.countries[name];if(state.countries[name].owner===state.player){log(`Selected ${name}. Click enemy territory to attack.`);}else{playerAttack(name);}updateStats();}
+function playerAttack(target){if(!state.selected)return;const from=state.selected;if(state.countries[from].owner!==state.player)return;const A=state.countries[from],B=state.countries[target];if(!neighbors(from,target)){log('Target not adjacent.');return;}if(A.army<5){log('Not enough armies.');return;}const line=L.polyline([A.center,B.center],{className:'attack-line',color:'#ff5252'}).addTo(map);setTimeout(()=>map.removeLayer(line),700);
+A.army-=5;const power=5+Math.floor(Math.random()*8);B.army-=power;if(B.army<=0){B.owner=state.player;B.color=ownerColor(state.player);B.army=8;log(`You conquered ${target}!`);}else{log(`Attack on ${target} dealt ${power}.`);}state.war.add(pair(from,target));syncArmyIcons();refreshMap();}
+function syncArmyIcons(){for(const n in state.countries){state.armies[n].setLatLng(state.countries[n].center);state.armies[n].setIcon(L.divIcon({className:'army',html:String(Math.max(0,state.countries[n].army)),iconSize:[20,20]}));}}
+function aiTurn(){const owners=[...new Set(Object.values(state.countries).map(c=>c.owner).filter(o=>o!==state.player))];owners.forEach(ai=>{const aiTerr=Object.keys(state.countries).filter(n=>state.countries[n].owner===ai);aiTerr.forEach(t=>{const c=state.countries[t];c.gold+=c.econ;if(Math.random()<0.35&&c.gold>=20){c.army+=3;c.gold-=20;}const targets=Object.keys(state.countries).filter(n=>state.countries[n].owner!==ai&&neighbors(t,n));if(targets.length&&c.army>8&&Math.random()<0.25){const trg=targets[Math.floor(Math.random()*targets.length)],def=state.countries[trg];const hit=4+Math.floor(Math.random()*7);c.army-=4;def.army-=hit;if(def.army<=0){def.owner=ai;def.color=state.countries[ai].color;def.army=6;log(`${ai} conquered ${trg}.`);} } });});}
+function endTurn(){if(!state.started)return;for(const n in state.countries){const c=state.countries[n];c.gold+=c.econ;if(c.owner===state.player&&c.gold>=25){c.army+=4;c.gold-=25;}}
+aiTurn();state.turn++;syncArmyIcons();refreshMap();}
+document.getElementById('endTurn').onclick=endTurn;
+document.getElementById('startBtn').onclick=()=>{state.player=countryPick.value;state.started=true;for(const n in state.countries){state.countries[n].owner=n;state.countries[n].gold=100;state.countries[n].army=20;}
+state.countries[state.player].color='#4caf50';log(`You lead ${state.player}. Expand across Europe!`);refreshMap();};
+refreshMap();
+</script>
+</body></html>

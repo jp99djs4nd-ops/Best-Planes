@@ -1,0 +1,532 @@
+:root {
+  --navy: #06264f;
+  --blue: #0b78ff;
+  --aqua: #26d7ff;
+  --soft-blue: #eaf7ff;
+  --text: #18304f;
+  --muted: #667891;
+  --white: #ffffff;
+  --shadow: 0 24px 60px rgba(5, 43, 92, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #f6fcff 0%, #ffffff 48%, #edf9ff 100%);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(6, 38, 79, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.nav,
+.section-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.logo,
+.nav-links a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.logo-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--blue), var(--aqua));
+  border-radius: 14px;
+  box-shadow: 0 12px 24px rgba(11, 120, 255, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 700;
+}
+
+.nav-cta {
+  padding: 10px 16px;
+  border: 1px solid rgba(11, 120, 255, 0.2);
+  border-radius: 999px;
+  background: var(--soft-blue);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: 60px;
+  min-height: 720px;
+  padding: 74px 0;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 720px;
+  margin-bottom: 24px;
+  color: var(--navy);
+  font-size: clamp(3rem, 8vw, 5.9rem);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3.65rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+h3 {
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.hero-text,
+.section-heading p,
+.impact-layout p,
+.volunteer-card p,
+.mission-grid p {
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.hero-text {
+  max-width: 620px;
+  font-size: 1.22rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--blue), #05b7ff);
+  box-shadow: 0 18px 34px rgba(11, 120, 255, 0.28);
+}
+
+.secondary {
+  color: var(--navy);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px rgba(6, 38, 79, 0.12), 0 14px 28px rgba(6, 38, 79, 0.08);
+}
+
+.bottle-card {
+  position: relative;
+  display: grid;
+  min-height: 580px;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 20%, #ffffff 0%, #def5ff 48%, #bfeeff 100%);
+  border: 1px solid rgba(11, 120, 255, 0.16);
+  border-radius: 44px;
+  box-shadow: var(--shadow);
+}
+
+.water-orbit {
+  position: absolute;
+  border: 2px solid rgba(11, 120, 255, 0.16);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 420px;
+  height: 420px;
+}
+
+.orbit-two {
+  width: 570px;
+  height: 570px;
+  transform: rotate(28deg) scaleY(0.72);
+}
+
+.bottle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  filter: drop-shadow(0 28px 34px rgba(6, 38, 79, 0.24));
+}
+
+.cap {
+  width: 84px;
+  height: 38px;
+  background: var(--navy);
+  border-radius: 16px 16px 8px 8px;
+}
+
+.bottle-neck {
+  width: 64px;
+  height: 66px;
+  background: linear-gradient(90deg, #d7f7ff, #ffffff 45%, #8ee5ff);
+  border: 4px solid rgba(6, 38, 79, 0.09);
+  border-bottom: 0;
+}
+
+.bottle-body {
+  position: relative;
+  display: grid;
+  width: 180px;
+  height: 330px;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #c8f5ff, #ffffff 46%, #7be5ff);
+  border: 4px solid rgba(6, 38, 79, 0.09);
+  border-radius: 64px 64px 46px 46px;
+}
+
+.label {
+  z-index: 1;
+  width: 138px;
+  padding: 18px 8px;
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  border-radius: 26px;
+}
+
+.wave {
+  position: absolute;
+  right: -30px;
+  bottom: -36px;
+  left: -30px;
+  height: 138px;
+  background: linear-gradient(180deg, rgba(38, 215, 255, 0.82), rgba(11, 120, 255, 0.9));
+  border-radius: 48% 52% 0 0;
+}
+
+.pledge-card {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 2;
+  max-width: 230px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(6, 38, 79, 0.09);
+  border-radius: 24px;
+  box-shadow: 0 18px 34px rgba(6, 38, 79, 0.12);
+}
+
+.pledge-card strong,
+.pledge-card span {
+  display: block;
+}
+
+.pledge-card strong {
+  color: var(--navy);
+}
+
+.pledge-card span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mission,
+.donate,
+.volunteer {
+  padding: 94px 0;
+}
+
+.section-heading {
+  max-width: 730px;
+  margin-bottom: 40px;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.mission-grid article,
+.donation-panel,
+.volunteer-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(6, 38, 79, 0.08);
+  border-radius: 30px;
+  box-shadow: 0 20px 44px rgba(6, 38, 79, 0.08);
+}
+
+.mission-grid article {
+  padding: 30px;
+}
+
+.icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 22px;
+  font-size: 1.75rem;
+  background: var(--soft-blue);
+  border-radius: 20px;
+}
+
+.impact {
+  padding: 86px 0;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy), #064a98 58%, #06ace8);
+}
+
+.impact h2,
+.impact .eyebrow,
+.impact p {
+  color: var(--white);
+}
+
+.impact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stats div {
+  min-height: 190px;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 28px;
+  backdrop-filter: blur(12px);
+}
+
+.stats strong {
+  display: block;
+  margin-bottom: 18px;
+  font-size: clamp(2.35rem, 6vw, 4rem);
+  letter-spacing: -0.05em;
+}
+
+.stats span {
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.donation-panel {
+  display: grid;
+  gap: 18px;
+  max-width: 620px;
+  padding: 28px;
+}
+
+.donation-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.donation-option {
+  min-height: 62px;
+  color: var(--navy);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: var(--soft-blue);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.donation-option.active {
+  color: var(--white);
+  background: var(--blue);
+  box-shadow: 0 14px 26px rgba(11, 120, 255, 0.22);
+}
+
+.custom-label,
+.signup-form label {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  color: var(--navy);
+  font: inherit;
+  border: 1px solid rgba(6, 38, 79, 0.16);
+  border-radius: 18px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(11, 120, 255, 0.12);
+}
+
+.impact-message {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.volunteer-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 34px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.form-note {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+}
+
+.footer {
+  padding: 30px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .nav {
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .hero,
+  .impact-layout,
+  .volunteer-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 48px;
+  }
+
+  .mission-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav,
+  .section-shell {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .nav,
+  .nav-links,
+  .hero-actions,
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bottle-card {
+    min-height: 500px;
+  }
+
+  .donation-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

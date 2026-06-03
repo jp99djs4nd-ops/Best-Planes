@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blue Nova Water Company charity website for funding clean-water drops, reusable Blue Nova bottles, and community water projects." />
+  <title>Blue Nova Gives | Water for Every Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="logo" href="#hero" aria-label="Blue Nova Gives home">
+        <span class="logo-mark">BN</span>
+        <span>Blue Nova Gives</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#impact">Impact</a>
+        <a href="#donate">Donate</a>
+        <a class="nav-cta" href="#volunteer">Volunteer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Blue Nova Water Company charity initiative</p>
+        <h1>Turning every saved dollar into clean water for families.</h1>
+        <p class="hero-text">
+          Blue Nova Gives uses the lower-cost Blue Nova bottle model to fund water deliveries,
+          refill stations, and emergency hydration kits for communities that need them most.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#donate">Give water today</a>
+          <a class="button secondary" href="#impact">See the impact</a>
+        </div>
+      </div>
+      <div class="bottle-card" aria-label="Blue Nova charity bottle illustration">
+        <div class="water-orbit orbit-one"></div>
+        <div class="water-orbit orbit-two"></div>
+        <div class="bottle">
+          <div class="cap"></div>
+          <div class="bottle-neck"></div>
+          <div class="bottle-body">
+            <div class="label">Blue Nova</div>
+            <div class="wave"></div>
+          </div>
+        </div>
+        <div class="pledge-card">
+          <strong>1 bottle = 1 day of water</strong>
+          <span>for a neighbor through our giving fund</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission" class="mission section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Our mission</p>
+        <h2>Affordable bottles. Bigger generosity.</h2>
+        <p>
+          After reducing production costs, Blue Nova is redirecting savings into a charity program
+          focused on practical, fast, and local water access.
+        </p>
+      </div>
+      <div class="mission-grid">
+        <article>
+          <span class="icon">💧</span>
+          <h3>Give clean water</h3>
+          <p>Deliver bottled water and refill support to shelters, schools, sports programs, and disaster-response teams.</p>
+        </article>
+        <article>
+          <span class="icon">♻️</span>
+          <h3>Refill instead of waste</h3>
+          <p>Place community refill stations and reusable Blue Nova bottles where they can reduce single-use plastic.</p>
+        </article>
+        <article>
+          <span class="icon">🤝</span>
+          <h3>Partner locally</h3>
+          <p>Work with neighborhood groups so each project matches real needs and can be maintained after launch.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="impact" class="impact">
+      <div class="section-shell impact-layout">
+        <div>
+          <p class="eyebrow">Impact goal</p>
+          <h2>Every campaign is measured in water, not promises.</h2>
+          <p>
+            The first Blue Nova Gives target is to fund 25,000 bottles of emergency water,
+            500 reusable bottles, and 10 refill station grants.
+          </p>
+        </div>
+        <div class="stats" aria-label="Blue Nova Gives impact goals">
+          <div><strong>25k</strong><span>emergency water bottles</span></div>
+          <div><strong>500</strong><span>reusable charity bottles</span></div>
+          <div><strong>10</strong><span>community refill grants</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="donate section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Donate</p>
+        <h2>Choose how much water you want to give.</h2>
+        <p>Pick a preset gift or enter a custom amount. This demo page shows the charity flow without processing real payments.</p>
+      </div>
+      <div class="donation-panel">
+        <div class="donation-options" role="group" aria-label="Donation amount options">
+          <button class="donation-option active" data-amount="10">$10</button>
+          <button class="donation-option" data-amount="25">$25</button>
+          <button class="donation-option" data-amount="50">$50</button>
+          <button class="donation-option" data-amount="100">$100</button>
+        </div>
+        <label class="custom-label" for="customAmount">Custom donation amount</label>
+        <input id="customAmount" type="number" min="1" placeholder="Enter amount" />
+        <p class="impact-message" aria-live="polite">Your $10 gift can provide about 20 bottles of water.</p>
+        <button class="button primary full-width" type="button">Start giving water</button>
+      </div>
+    </section>
+
+    <section id="volunteer" class="volunteer section-shell">
+      <div class="volunteer-card">
+        <div>
+          <p class="eyebrow">Volunteer</p>
+          <h2>Join a Blue Nova water drop.</h2>
+          <p>Help pack bottles, deliver cases, install refill signage, or connect us with local organizations.</p>
+        </div>
+        <form class="signup-form">
+          <label for="email">Email address</label>
+          <div class="form-row">
+            <input id="email" type="email" placeholder="you@example.com" required />
+            <button class="button secondary" type="submit">Sign up</button>
+          </div>
+          <p class="form-note">No spam—just volunteer days and project updates.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Blue Nova Gives. Built to help every community drink clean water.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
